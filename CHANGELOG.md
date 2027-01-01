@@ -8,6 +8,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- RDF/XML parsing now uses the released oxrdfxml 0.2.6 (quick-xml 0.42)
+  through oxrdfio 0.2.8. The in-tree port in `vendor/oxrdfxml` is removed.
+- The `[rdf]` extra now requires `pyoxigraph>=0.5.14`, the first release
+  built on a quick-xml with the fixes for RUSTSEC-2026-0194 and
+  RUSTSEC-2026-0195.
+- serde_json is at least 1.0.157, which clears RUSTSEC-2026-0649,
+  RUSTSEC-2026-0650 and RUSTSEC-2026-0659.
+
+### Changed
+
+- Updated PyO3 to 0.30 and refreshed both lock files and the pinned GitHub
+  Actions.
+
 ## [0.1.6] — 2026-09-23
 
 ### Fixed

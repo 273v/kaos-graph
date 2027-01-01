@@ -458,7 +458,7 @@ ex:Poodle a rdfs:Class ;
         assert!(graph.has_edge(dog, animal));
     }
 
-    /// RDF/XML goes through the in-tree oxrdfxml port (vendor/oxrdfxml).
+    /// RDF/XML goes through oxrdfxml, via oxrdfio.
     /// Covers prefixed element/attribute resolution, entity expansion and
     /// rdf:parseType="Literal" (which re-serializes namespace bindings).
     #[test]

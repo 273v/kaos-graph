@@ -37,7 +37,7 @@ def program_to_graph(program: object) -> Graph:
     from kaos_graph.graph import Graph
 
     try:
-        from kaos_llm_core.programs.base import Program  # ty: ignore[unresolved-import]
+        from kaos_llm_core.programs.base import Program  # ty: ignore[import-not-found]
     except ImportError as e:
         raise ImportError(
             "kaos-llm-core is required for program_to_graph(). "
@@ -102,7 +102,7 @@ def trace_to_graph(trace: object) -> Graph:
     from kaos_graph.graph import Graph
 
     try:
-        from kaos_llm_core.observability.traces import (  # ty: ignore[unresolved-import]
+        from kaos_llm_core.observability.traces import (  # ty: ignore[import-not-found]
             ExecutionTrace,
         )
     except ImportError as e:

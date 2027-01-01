@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     # kaos-content is the optional `[tabular]` extra (planned for v0.1.0a2
     # once kaos-content publishes to PyPI).
-    from kaos_content.model.tabular import (  # ty: ignore[unresolved-import]
+    from kaos_content.model.tabular import (  # ty: ignore[import-not-found]
         TabularDocument,
     )
 
@@ -25,7 +25,7 @@ def to_tabular(graph: Graph) -> tuple[TabularDocument, TabularDocument]:
     Requires kaos-content. Raises ImportError if not installed.
     """
     try:
-        from kaos_content.model.tabular import (  # ty: ignore[unresolved-import]
+        from kaos_content.model.tabular import (  # ty: ignore[import-not-found]
             Column,
             ColumnType,
             Table,
