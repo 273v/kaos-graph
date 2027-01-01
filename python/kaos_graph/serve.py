@@ -94,7 +94,7 @@ def main(argv: list[str] | None = None) -> None:
 
     try:
         from kaos_core import KaosRuntime
-        from kaos_mcp import (  # ty: ignore[unresolved-import]
+        from kaos_mcp import (  # ty: ignore[import-not-found]
             KaosMCPServer,
             KaosMCPSettings,
         )

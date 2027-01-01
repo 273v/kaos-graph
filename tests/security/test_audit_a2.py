@@ -570,7 +570,7 @@ class TestMcpRawJsonCaps:
         runtime = KaosRuntime()
         # KaosRuntime doesn't expose _config as a typed attribute; setattr
         # to bypass ty's structural check for this test fixture.
-        runtime._config = {"max_bytes": 100}  # type: ignore[attr-defined] # ty: ignore[unresolved-attribute]
+        runtime._config = {"max_bytes": 100}  # type: ignore[attr-defined] # ty: ignore[missing-attribute]
         register_graph_tools(runtime)
         # The schema-validate tool also hits _capped_json_loads — easier to
         # test because it doesn't require kaos-llm-core.
@@ -615,7 +615,7 @@ class TestSparqlCaps:
 
         big_query = "SELECT ?s WHERE { ?s ?p ?o }" + " " * 200
         with pytest.raises(ValueError, match="max_query_bytes"):
-            query_sparql(g, big_query, settings=_S())  # ty: ignore[call-non-callable]
+            query_sparql(g, big_query, settings=_S())  # ty: ignore[not-callable]
 
     def test_row_cap_truncates(self) -> None:
         try:
@@ -640,7 +640,7 @@ class TestSparqlCaps:
             max_rows = 3  # truncate after 3 rows even though there are 9
             max_time_s = 30
 
-        result = query_sparql(  # ty: ignore[call-non-callable]
+        result = query_sparql(  # ty: ignore[not-callable]
             g, "SELECT ?s ?o WHERE { ?s ?p ?o }", settings=_S()
         )
         assert len(result.rows) == 3

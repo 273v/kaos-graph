@@ -16,7 +16,7 @@ from __future__ import annotations
 import importlib
 import signal
 import threading
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
@@ -80,7 +80,7 @@ def _resolve_caps(settings: Any) -> tuple[int, int, int]:
 
 
 @contextmanager
-def _wall_clock_deadline(seconds: int) -> Iterator[None]:
+def _wall_clock_deadline(seconds: int) -> Generator[None]:
     """Best-effort wall-clock cap on the enclosed block.
 
     Uses ``signal.SIGALRM`` on POSIX main threads (cheap, OS-enforced).
